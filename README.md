@@ -32,7 +32,7 @@ docker run --rm --device /dev/fuse --cap-add SYS_ADMIN -v "$PWD:/work" -w /work 
 
 ## How it's built
 
-- A daily check (00:00 UTC) dispatches the release workflow for every stable [appimagetool release](https://github.com/AppImage/appimagetool/releases) that has no tag in this repository yet, and for the upstream continuous build whenever its commit differs from the published `continuous` image
+- A daily check (05:30 UTC) dispatches the release workflow for every stable [appimagetool release](https://github.com/AppImage/appimagetool/releases) that has no tag in this repository yet, and for the upstream continuous build whenever its commit differs from the published `continuous` image
 - The release workflow builds each platform, pushes it by digest to GHCR, assembles a multi-arch manifest, then copies it to Docker Hub and Quay.io
 - The repository tag is created once the release is published everywhere, so a failed release is retried by the next check
 - `latest` only moves when the built version is the newest upstream release
